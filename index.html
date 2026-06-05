@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<title>Scoop Group · 2026 World Cup Draft Pool</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800;900&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  :root{
+    --bg:#081310; --panel:#0f1f19; --panel2:#142a22; --line:#1f3a30;
+    --ink:#eafff4; --mut:#7fae9c; --lime:#c6ff3a; --coral:#ff5d57;
+  }
+  body{
+    font-family:'Archivo',system-ui,-apple-system,sans-serif;
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(198,255,58,.08), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, rgba(46,155,255,.07), transparent 55%),
+      var(--bg);
+    color:var(--ink); min-height:100vh; padding:18px 14px 70px;
+  }
+  .wrap{ max-width:1180px; margin:0 auto; }
+  .head{ display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:12px; margin-bottom:16px; }
+  .kicker{ font-size:11px; letter-spacing:.32em; text-transform:uppercase; color:var(--lime); font-weight:800; }
+  .title{ font-family:'Anton',sans-serif; font-size:clamp(34px,7vw,64px); line-height:.92; text-transform:uppercase; }
+  .title .t2{ color:var(--lime); }
+  .sub{ color:var(--mut); font-size:13px; margin-top:6px; font-weight:600; }
+  .potbadge{ text-align:right; }
+  .potbadge .big{ font-family:'Anton',sans-serif; font-size:40px; color:var(--lime); line-height:1; }
+  .potbadge .lbl{ font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:var(--mut); font-weight:800; }
+
+  .banner{ background:var(--panel2); border:1px solid var(--line); border-left:3px solid var(--lime);
+    border-radius:10px; padding:10px 14px; font-size:12.5px; color:var(--mut); margin-bottom:14px;
+    display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .banner b{ color:var(--lime); }
+
+  .tabs{ display:flex; gap:6px; margin:14px 0; flex-wrap:wrap; align-items:center; }
+  .tab{ background:var(--panel); border:1px solid var(--line); color:var(--mut);
+    padding:10px 18px; border-radius:999px; font-weight:800; font-size:13px; cursor:pointer;
+    text-transform:uppercase; letter-spacing:.08em; transition:.15s; }
+  .tab:hover{ color:var(--ink); border-color:var(--lime); }
+  .tab.on{ background:var(--lime); color:#04140a; border-color:var(--lime); }
+  .tab.share{ margin-left:auto; background:#0f1f19; border-color:#2e9bff66; color:#7fc4ff; }
+  .tab.share:hover{ border-color:#2e9bff; color:#bfe2ff; }
+
+  .otc{ display:flex; align-items:center; gap:14px; background:var(--panel);
+    border:1px solid var(--line); border-radius:16px; padding:14px 18px; margin-bottom:16px; flex-wrap:wrap; }
+  .dot{ width:14px; height:14px; border-radius:50%; box-shadow:0 0 0 4px rgba(255,255,255,.06); display:inline-block; }
+  .otc .who{ font-family:'Anton',sans-serif; font-size:26px; text-transform:uppercase; line-height:1; }
+  .otc .meta{ color:var(--mut); font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; }
+  .otc .spacer{ flex:1; }
+  .btn{ background:var(--panel2); border:1px solid var(--line); color:var(--ink);
+    padding:9px 14px; border-radius:10px; font-weight:800; font-size:12px; cursor:pointer;
+    text-transform:uppercase; letter-spacing:.06em; }
+  .btn:hover{ border-color:var(--lime); }
+  .btn.danger:hover{ border-color:var(--coral); color:var(--coral); }
+  .btn:disabled{ opacity:.4; cursor:not-allowed; }
+
+  .grid2{ display:grid; grid-template-columns:1fr; gap:18px; }
+  @media(min-width:880px){ .grid2{ grid-template-columns:1.45fr 1fr; } }
+  .panel{ background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:14px; }
+  .panel h3{ font-family:'Anton',sans-serif; font-size:15px; letter-spacing:.1em; text-transform:uppercase; color:var(--mut); margin-bottom:12px; }
+
+  .controls{ display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap; }
+  .inp{ background:#08160f; border:1px solid var(--line); color:var(--ink); border-radius:10px; padding:9px 12px; font-size:13px; font-weight:600; font-family:inherit; }
+  .inp::placeholder{ color:#4d7163; }
+  .gselect{ display:flex; gap:4px; flex-wrap:wrap; }
+  .gchip{ background:#08160f; border:1px solid var(--line); color:var(--mut); border-radius:8px; padding:6px 10px; font-size:12px; font-weight:800; cursor:pointer; }
+  .gchip.on{ background:var(--ink); color:#04140a; border-color:var(--ink); }
+
+  .grpwrap{ display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px; }
+  .grp{ border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  .grp .gh{ background:var(--panel2); padding:7px 11px; font-family:'Anton',sans-serif; letter-spacing:.14em; font-size:13px; text-transform:uppercase; color:var(--lime); }
+  .team{ display:flex; align-items:center; gap:9px; padding:8px 11px; border-top:1px solid var(--line); cursor:pointer; transition:.12s; }
+  .team:hover.avail{ background:rgba(198,255,58,.10); }
+  .team .fl{ font-size:19px; width:24px; text-align:center; }
+  .team .nm{ font-weight:700; font-size:13px; flex:1; }
+  .team .pot{ font-size:9px; font-weight:900; color:var(--mut); border:1px solid var(--line); border-radius:5px; padding:1px 5px; }
+  .team.taken{ opacity:.45; cursor:default; }
+  .team.taken .nm{ text-decoration:line-through; }
+  .ownertag{ font-size:9px; font-weight:900; padding:2px 7px; border-radius:5px; color:#04140a; text-transform:uppercase; }
+
+  .rosters{ display:flex; flex-direction:column; gap:12px; }
+  .roster{ border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  .roster .rh{ padding:9px 12px; display:flex; align-items:center; gap:9px; }
+  .roster .rh .nm{ font-family:'Anton',sans-serif; font-size:18px; text-transform:uppercase; flex:1; }
+  .roster .rh .ct{ font-size:11px; font-weight:800; color:#04140a; background:rgba(255,255,255,.85); border-radius:6px; padding:2px 7px; }
+  .ritem{ display:flex; align-items:center; gap:8px; padding:4px 12px; font-size:12.5px; font-weight:600; }
+  .ritem .fl{ width:20px; text-align:center; }
+  .ritem .g{ color:var(--mut); font-size:10px; font-weight:800; }
+  .rempty{ color:var(--mut); font-size:12px; padding:8px 12px; font-style:italic; }
+
+  .board{ display:flex; flex-direction:column; gap:10px; margin-bottom:20px; }
+  .brow{ display:flex; align-items:center; gap:12px; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:12px 16px; position:relative; overflow:hidden; }
+  .brow .rank{ font-family:'Anton',sans-serif; font-size:26px; width:30px; color:var(--mut); }
+  .brow .pnm{ font-family:'Anton',sans-serif; font-size:24px; text-transform:uppercase; flex:1; }
+  .brow .pc{ font-size:11px; color:var(--mut); font-weight:800; }
+  .brow .pts{ font-family:'Anton',sans-serif; font-size:34px; }
+  .brow .bar{ position:absolute; left:0; bottom:0; height:4px; }
+
+  .scard{ border:1px solid var(--line); border-radius:14px; margin-bottom:14px; overflow:hidden; }
+  .scard .sh{ padding:11px 14px; display:flex; align-items:center; gap:10px; }
+  .scard .sh .nm{ font-family:'Anton',sans-serif; font-size:19px; text-transform:uppercase; flex:1; }
+  .scard .sh .tot{ font-family:'Anton',sans-serif; font-size:22px; }
+  .srow{ display:flex; align-items:center; gap:10px; padding:10px 12px; border-top:1px solid var(--line); }
+  .srow .fl{ font-size:18px; width:24px; text-align:center; }
+  .srow .nm2{ font-weight:700; font-size:14px; flex:1; }
+  .winstep{ display:flex; align-items:center; gap:7px; }
+  .stp{ width:30px; height:30px; border-radius:8px; border:1px solid var(--line); background:#08160f; color:var(--ink); font-weight:900; cursor:pointer; font-size:17px; line-height:1; }
+  .stp:hover{ border-color:var(--lime); }
+  .wval{ font-size:12px; font-weight:800; color:var(--mut); min-width:54px; text-align:center; }
+  .srow .tp{ font-family:'Anton',sans-serif; font-size:22px; min-width:30px; text-align:right; }
+  .ro .stp{ pointer-events:none; opacity:.5; }
+
+  .rules{ line-height:1.6; }
+  .rules p{ color:#cfe9dd; margin-bottom:12px; font-size:14px; }
+  .rules b{ color:var(--lime); }
+  .note{ background:var(--panel2); border:1px solid var(--line); border-left:3px solid var(--lime); border-radius:8px; padding:11px 14px; font-size:12.5px; color:var(--mut); margin-top:8px; }
+  .big-rule{ font-family:'Anton',sans-serif; text-transform:uppercase; font-size:clamp(22px,4vw,32px); color:var(--ink); margin:6px 0 14px; line-height:1.1; }
+  .big-rule span{ color:var(--lime); }
+
+  .sharebox{ margin-top:12px; display:none; }
+  .sharebox.open{ display:block; }
+  .sharebox .row{ display:flex; gap:8px; flex-wrap:wrap; }
+  .sharebox input{ flex:1; min-width:200px; }
+  .toast{ position:fixed; bottom:20px; left:50%; transform:translateX(-50%) translateY(20px);
+    background:var(--lime); color:#04140a; font-weight:900; padding:11px 20px; border-radius:999px;
+    font-size:13px; opacity:0; transition:.25s; pointer-events:none; z-index:99; letter-spacing:.04em; }
+  .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+  .foot{ text-align:center; color:#3f5e51; font-size:11px; margin-top:28px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   SCOOP GROUP — 2026 WORLD CUP DRAFT POOL  (standalone)
+   Snake draft (BK > Eric > Tim), 5 teams each, 15 total.
+   Scoring: 1 point per match a team WINS. Simplest possible.
+   Saves to this device. "Share Link" encodes the full pool
+   into a URL anyone can open to view current standings.
+   ============================================================ */
+
+var STORAGE_KEY = "scoop-wc2026-pool-v2";
+var BUY_IN = 5;
+var TEAMS_PER = 5;          // teams per manager
+var MAX_WINS = 8;           // 3 group + 5 knockout games for a champion
+
+var GROUPS = {
+  A:[["Mexico","🇲🇽"],["South Korea","🇰🇷"],["South Africa","🇿🇦"],["Czechia","🇨🇿"]],
+  B:[["Canada","🇨🇦"],["Switzerland","🇨🇭"],["Qatar","🇶🇦"],["Bosnia-Herzegovina","🇧🇦"]],
+  C:[["Brazil","🇧🇷"],["Morocco","🇲🇦"],["Scotland","🏴󠁧󠁢󠁳󠁣󠁴󠁿"],["Haiti","🇭🇹"]],
+  D:[["USA","🇺🇸"],["Paraguay","🇵🇾"],["Australia","🇦🇺"],["Türkiye","🇹🇷"]],
+  E:[["Germany","🇩🇪"],["Ecuador","🇪🇨"],["Ivory Coast","🇨🇮"],["Curaçao","🇨🇼"]],
+  F:[["Netherlands","🇳🇱"],["Japan","🇯🇵"],["Tunisia","🇹🇳"],["Sweden","🇸🇪"]],
+  G:[["Belgium","🇧🇪"],["Iran","🇮🇷"],["Egypt","🇪🇬"],["New Zealand","🇳🇿"]],
+  H:[["Spain","🇪🇸"],["Uruguay","🇺🇾"],["Saudi Arabia","🇸🇦"],["Cape Verde","🇨🇻"]],
+  I:[["France","🇫🇷"],["Senegal","🇸🇳"],["Norway","🇳🇴"],["Iraq","🇮🇶"]],
+  J:[["Argentina","🇦🇷"],["Austria","🇦🇹"],["Algeria","🇩🇿"],["Jordan","🇯🇴"]],
+  K:[["Portugal","🇵🇹"],["Colombia","🇨🇴"],["Uzbekistan","🇺🇿"],["DR Congo","🇨🇩"]],
+  L:[["England","🏴󠁧󠁢󠁥󠁮󠁧󠁿"],["Croatia","🇭🇷"],["Panama","🇵🇦"],["Ghana","🇬🇭"]]
+};
+var TEAMS = [];
+Object.keys(GROUPS).forEach(function(g){
+  GROUPS[g].forEach(function(t,i){ TEAMS.push({ id:t[0], name:t[0], flag:t[1], group:g, pot:i+1 }); });
+});
+function teamById(id){ for(var i=0;i<TEAMS.length;i++){ if(TEAMS[i].id===id) return TEAMS[i]; } return null; }
+
+var DEFAULT_PLAYERS = [
+  { id:"BK", name:"BK", color:"#f5c518" },
+  { id:"Eric", name:"Eric", color:"#2e9bff" },
+  { id:"Tim", name:"Tim", color:"#21d4a0" }
+];
+
+var state, ui = { tab:"draft", filter:"", group:"ALL", editPlayers:false, shareOpen:false, fromLink:false };
+
+function freshState(){ return { players:JSON.parse(JSON.stringify(DEFAULT_PLAYERS)), pickOrder:[], picks:{}, wins:{} }; }
+function ownerForPick(i,n){ var r=Math.floor(i/n), p=i%n; return r%2===0 ? p : n-1-p; }
+function winsOf(id){ var w=state.wins[id]; return (typeof w==="number") ? w : 0; }
+
+/* ---- unicode-safe base64 for share links ---- */
+function b64e(str){ return btoa(unescape(encodeURIComponent(str))); }
+function b64d(str){ return decodeURIComponent(escape(atob(str))); }
+function encodeState(){ return b64e(JSON.stringify(state)); }
+function decodeState(s){ try { return JSON.parse(b64d(s)); } catch(e){ return null; } }
+
+function save(){ if(ui.fromLink) return; try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e){} }
+function load(){
+  var hash = location.hash || "";
+  if(hash.indexOf("#d=")===0){
+    var d = decodeState(hash.slice(3));
+    if(d && d.players){ if(!d.wins) d.wins={}; state = d; ui.fromLink = true; ui.tab="standings"; return; }
+  }
+  try { var raw = localStorage.getItem(STORAGE_KEY); if(raw){ state = JSON.parse(raw); if(!state.wins) state.wins={}; return; } } catch(e){}
+  state = freshState();
+}
+
+/* ---- actions ---- */
+function totalPicks(){ return state.players.length * TEAMS_PER; }
+function draft(teamId){
+  if(state.picks[teamId] || state.pickOrder.length>=totalPicks()) return;
+  var otc = state.players[ownerForPick(state.pickOrder.length, state.players.length)];
+  state.picks[teamId] = otc.id;
+  state.pickOrder.push(teamId);
+  if(state.wins[teamId]==null) state.wins[teamId]=0;
+  save(); render();
+}
+function undo(){ if(!state.pickOrder.length) return; var last=state.pickOrder.pop(); delete state.picks[last]; save(); render(); }
+function resetAll(){ if(!confirm("Reset the entire draft AND all results? This cannot be undone.")) return; state=freshState(); save(); render(); }
+function setWins(teamId,val){ state.wins[teamId]=Math.max(0,Math.min(MAX_WINS,val)); save(); render(); }
+function showToast(msg){ var t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show"); setTimeout(function(){ t.classList.remove("show"); },1800); }
+function makeShare(){
+  var url = location.origin + location.pathname + "#d=" + encodeState();
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(function(){ showToast("Share link copied!"); }, function(){}); }
+  ui.shareOpen=true; render();
+  setTimeout(function(){ var b=document.getElementById("shareInput"); if(b){ b.value=url; b.focus(); b.select(); } },0);
+}
+function useMyDevice(){ ui.fromLink=false; history.replaceState(null,"",location.pathname); save(); showToast("Saved to this device"); render(); }
+
+/* ---- render ---- */
+function esc(s){ return (""+s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+function render(){
+  var n=state.players.length, total=totalPicks();
+  var done=state.pickOrder.length>=total;
+  var otc=done?null:state.players[ownerForPick(state.pickOrder.length,n)];
+  var round=Math.floor(state.pickOrder.length/n)+1;
+  var pot=n*BUY_IN;
+  var pById={}; state.players.forEach(function(p){ pById[p.id]=p; });
+
+  var h='';
+  h+='<div class="head"><div>'+
+     '<div class="kicker">Scoop Group · USA · Canada · Mexico</div>'+
+     '<div class="title">2026 World Cup <span class="t2">Draft Pool</span></div>'+
+     '<div class="sub">Draft from 48 teams · '+n+' managers · '+TEAMS_PER+' picks each · most wins takes it</div>'+
+     '</div><div class="potbadge"><div class="big">$'+pot+'</div><div class="lbl">Prize Pot · $'+BUY_IN+' each</div></div></div>';
+
+  if(ui.fromLink){
+    h+='<div class="banner">👀 You\u2019re viewing a <b>shared snapshot</b> of the pool. Browse freely \u2014 to keep your own copy on this device, tap '+
+       '<button class="btn" data-act="usemine" style="margin:0 2px;">Save to this device</button></div>';
+  }
+
+  h+='<div class="tabs">'+
+     tabBtn("draft","Draft Board")+
+     tabBtn("standings","Standings")+
+     tabBtn("rules","Rules")+
+     '<div class="tab share" data-act="share">↗ Share Link</div>'+
+     '</div>';
+
+  h+='<div class="sharebox'+(ui.shareOpen?" open":"")+'"><div class="panel"><h3>Share current standings</h3>'+
+     '<div class="row"><input id="shareInput" class="inp" readonly placeholder="Tap Share Link to generate"/>'+
+     '<button class="btn" data-act="copyshare">Copy</button></div>'+
+     '<div class="note">This link holds the full pool as it stands right now. Anyone who opens it sees these exact standings, read-only. After you log new wins, generate a fresh link and re-post it in the group chat.</div>'+
+     '</div></div>';
+
+  if(ui.tab==="draft") h+=renderDraft(otc,round,done,total,pById);
+  else if(ui.tab==="standings") h+=renderStandings(pById);
+  else h+=renderRules(pot);
+
+  h+='<div class="foot">Scoop Group · Built to run the pool · Saves automatically</div>';
+  document.getElementById("app").innerHTML=h;
+}
+function tabBtn(id,label){ return '<div class="tab'+(ui.tab===id?" on":"")+'" data-act="tab" data-tab="'+id+'">'+label+'</div>'; }
+
+function renderDraft(otc,round,done,total,pById){
+  var h='';
+  h+='<div class="otc">';
+  if(otc){
+    h+='<span class="dot" style="background:'+otc.color+'"></span><div>'+
+       '<div class="who" style="color:'+otc.color+'">'+esc(otc.name)+' on the clock</div>'+
+       '<div class="meta">Pick '+(state.pickOrder.length+1)+' of '+total+' · Round '+round+' of '+TEAMS_PER+'</div></div>';
+  } else {
+    h+='<div><div class="who" style="color:var(--lime)">Draft complete 🎉</div>'+
+       '<div class="meta">All '+total+' picks in — head to Standings</div></div>';
+  }
+  h+='<span class="spacer"></span>'+
+     '<button class="btn" data-act="undo"'+(state.pickOrder.length?"":" disabled")+'>Undo</button>'+
+     '<button class="btn" data-act="togglemgr">Managers</button>'+
+     '<button class="btn danger" data-act="reset">Reset</button></div>';
+
+  if(ui.editPlayers){
+    h+='<div class="panel" style="margin-bottom:16px"><h3>Managers (snake order)</h3><div style="display:flex;gap:10px;flex-wrap:wrap">';
+    state.players.forEach(function(p,i){
+      h+='<div style="display:flex;align-items:center;gap:7px"><span class="dot" style="background:'+p.color+';width:12px;height:12px"></span>'+
+         '<span style="color:var(--mut);font-weight:800;font-size:12px">'+(i+1)+'.</span>'+
+         '<input class="inp" style="width:130px" data-pid="'+p.id+'" value="'+esc(p.name)+'"/></div>';
+    });
+    h+='</div><div class="note">Random order from the generator: <b>BK → Eric → Tim</b>. Names are editable; the draft snakes (1-2-3, then 3-2-1) for '+TEAMS_PER+' rounds. To change the number of managers, hit Reset first.</div></div>';
+  }
+
+  h+='<div class="grid2"><div class="panel"><h3>Available Teams — tap to draft</h3>'+
+     '<div class="controls"><input class="inp" id="searchInp" placeholder="Search team…" value="'+esc(ui.filter)+'" style="flex:1;min-width:140px"/></div>'+
+     '<div class="gselect" style="margin-bottom:12px">'+gchip("ALL");
+  Object.keys(GROUPS).forEach(function(g){ h+=gchip(g); });
+  h+='</div><div class="grpwrap">';
+  Object.keys(GROUPS).forEach(function(g){
+    var list=TEAMS.filter(function(t){
+      if(ui.filter && t.name.toLowerCase().indexOf(ui.filter.toLowerCase())<0) return false;
+      if(ui.group!=="ALL" && t.group!==ui.group) return false;
+      return t.group===g;
+    });
+    if(!list.length) return;
+    h+='<div class="grp"><div class="gh">Group '+g+'</div>';
+    list.forEach(function(t){
+      var owner=state.picks[t.id]?pById[state.picks[t.id]]:null;
+      h+='<div class="team '+(owner?"taken":"avail")+'" '+(owner?"":'data-act="draft" data-team="'+esc(t.id)+'"')+'>'+
+         '<span class="fl">'+t.flag+'</span><span class="nm">'+esc(t.name)+'</span>'+
+         (owner?'<span class="ownertag" style="background:'+owner.color+'">'+esc(owner.name)+'</span>':'<span class="pot">P'+t.pot+'</span>')+'</div>';
+    });
+    h+='</div>';
+  });
+  h+='</div></div>';
+
+  h+='<div class="panel"><h3>Rosters</h3><div class="rosters">';
+  state.players.forEach(function(p){
+    var mine=state.pickOrder.filter(function(t){ return state.picks[t]===p.id; });
+    h+='<div class="roster" style="border-color:'+p.color+'55"><div class="rh" style="background:'+p.color+'1f">'+
+       '<span class="dot" style="background:'+p.color+';width:12px;height:12px"></span>'+
+       '<span class="nm" style="color:'+p.color+'">'+esc(p.name)+'</span><span class="ct">'+mine.length+'/'+TEAMS_PER+'</span></div><div style="padding:4px 0">';
+    if(!mine.length) h+='<div class="rempty">No teams yet…</div>';
+    mine.forEach(function(tid){ var t=teamById(tid); h+='<div class="ritem"><span class="fl">'+t.flag+'</span><span>'+esc(t.name)+'</span><span class="g">· '+t.group+'</span></div>'; });
+    h+='</div></div>';
+  });
+  h+='</div></div></div>';
+  return h;
+}
+function gchip(g){ return '<span class="gchip'+(ui.group===g?" on":"")+'" data-act="group" data-g="'+g+'">'+g+'</span>'; }
+
+function renderStandings(pById){
+  var totals={}; state.players.forEach(function(p){ totals[p.id]=0; });
+  Object.keys(state.picks).forEach(function(tid){ totals[state.picks[tid]]+=winsOf(tid); });
+  var standings=state.players.map(function(p){
+    return { id:p.id, name:p.name, color:p.color, pts:totals[p.id]||0,
+      count:state.pickOrder.filter(function(t){ return state.picks[t]===p.id; }).length };
+  }).sort(function(a,b){ return b.pts-a.pts; });
+  var maxPts=Math.max(1, Math.max.apply(null, standings.map(function(s){ return s.pts; })));
+
+  var h='<div class="board">';
+  standings.forEach(function(p,i){
+    h+='<div class="brow"><span class="rank">'+(i+1)+'</span>'+
+       '<span class="dot" style="background:'+p.color+'"></span>'+
+       '<span class="pnm" style="color:'+p.color+'">'+esc(p.name)+'</span>'+
+       '<span class="pc">'+p.count+' teams</span>'+
+       '<span class="pts" style="color:'+p.color+'">'+p.pts+'</span>'+
+       '<span class="bar" style="background:'+p.color+';width:'+((p.pts/maxPts)*100)+'%"></span></div>';
+  });
+  h+='</div>';
+
+  if(!state.pickOrder.length){
+    h+='<div class="panel"><div class="rempty" style="padding:20px;text-align:center">Draft your teams first — then tally wins here as the tournament plays out.</div></div>';
+    return h;
+  }
+  var ro = ui.fromLink ? " ro" : "";
+  state.players.forEach(function(p){
+    var mine=state.pickOrder.filter(function(t){ return state.picks[t]===p.id; });
+    var tot=mine.reduce(function(a,t){ return a+winsOf(t); },0);
+    h+='<div class="scard" style="border-color:'+p.color+'55"><div class="sh" style="background:'+p.color+'1f">'+
+       '<span class="dot" style="background:'+p.color+';width:12px;height:12px"></span>'+
+       '<span class="nm" style="color:'+p.color+'">'+esc(p.name)+'</span><span class="tot" style="color:'+p.color+'">'+tot+' W</span></div>';
+    mine.forEach(function(tid){
+      var t=teamById(tid), w=winsOf(tid);
+      h+='<div class="srow'+ro+'"><span class="fl">'+t.flag+'</span>'+
+         '<span class="nm2">'+esc(t.name)+' <span style="color:var(--mut);font-weight:800;font-size:10px">· '+t.group+'</span></span>'+
+         '<div class="winstep"><button class="stp" data-act="wdec" data-team="'+esc(tid)+'">−</button>'+
+         '<span class="wval">'+w+' win'+(w===1?'':'s')+'</span>'+
+         '<button class="stp" data-act="winc" data-team="'+esc(tid)+'">＋</button></div>'+
+         '<span class="tp" style="color:'+p.color+'">'+w+'</span></div>';
+    });
+    h+='</div>';
+  });
+  h+='<div class="note">Tap ＋ every time one of your teams wins a match — group game or knockout, every win is 1 point.'+(ui.fromLink?' <b>This is a shared view — editing is locked.</b>':'')+'</div>';
+  return h;
+}
+
+function renderRules(pot){
+  return '<div class="panel rules"><h3>How the pool works</h3>'+
+    '<div class="big-rule">One win. <span>One point.</span> Most wins takes the pot.</div>'+
+    '<p><b>Buy-in:</b> $'+BUY_IN+' per manager. Pot: <b>$'+pot+'</b>.</p>'+
+    '<p><b>The draft:</b> Random order — <b>1. BK, 2. Eric, 3. Tim</b>. Snake format (1-2-3, then 3-2-1) for '+TEAMS_PER+' rounds. You pick from all 48 World Cup teams and end up with '+TEAMS_PER+' each; everything not drafted simply doesn\u2019t score.</p>'+
+    '<p><b>Scoring:</b> every match one of your teams <b>wins</b> is worth exactly <b>1 point</b> — group stage or knockouts, all the same. No points for draws or losses. Knockout wins on penalties still count as wins.</p>'+
+    '<p style="color:var(--mut);font-size:13px">No multipliers, nothing to memorize. Deep runs win on their own merit: a team that wins the World Cup can bank up to <b>8 wins</b> (3 group + 5 knockout games), while a team that wins its group but bows out early tops out around 3. Pick teams you think will keep winning.</p>'+
+    '<div class="note">Tally wins on the Standings tab. The leaderboard sorts itself, and Share Link lets the whole group check the table anytime.</div></div>';
+}
+
+/* ---- events ---- */
+document.addEventListener("click", function(e){
+  var el=e.target.closest("[data-act]"); if(!el) return;
+  var act=el.getAttribute("data-act");
+  if(act==="tab"){ ui.tab=el.getAttribute("data-tab"); ui.shareOpen=false; render(); }
+  else if(act==="group"){ ui.group=el.getAttribute("data-g"); render(); }
+  else if(act==="draft"){ if(!ui.fromLink) draft(el.getAttribute("data-team")); }
+  else if(act==="undo"){ if(!ui.fromLink) undo(); }
+  else if(act==="reset"){ if(!ui.fromLink) resetAll(); }
+  else if(act==="togglemgr"){ ui.editPlayers=!ui.editPlayers; render(); }
+  else if(act==="winc"){ if(!ui.fromLink) setWins(el.getAttribute("data-team"), winsOf(el.getAttribute("data-team"))+1); }
+  else if(act==="wdec"){ if(!ui.fromLink) setWins(el.getAttribute("data-team"), winsOf(el.getAttribute("data-team"))-1); }
+  else if(act==="share"){ ui.shareOpen=!ui.shareOpen; render(); if(ui.shareOpen) makeShare(); }
+  else if(act==="copyshare"){ makeShare(); }
+  else if(act==="usemine"){ useMyDevice(); }
+});
+document.addEventListener("input", function(e){
+  if(e.target.id==="searchInp"){ ui.filter=e.target.value; var pos=e.target.selectionStart; render(); var si=document.getElementById("searchInp"); if(si){ si.focus(); try{ si.setSelectionRange(pos,pos); }catch(x){} } }
+  else if(e.target.getAttribute && e.target.getAttribute("data-pid")){ var pid=e.target.getAttribute("data-pid"); state.players.forEach(function(p){ if(p.id===pid) p.name=e.target.value; }); save(); }
+});
+window.addEventListener("hashchange", function(){ load(); render(); });
+
+load(); render();
+</script>
+</body>
+</html>
